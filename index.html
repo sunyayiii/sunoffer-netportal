@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付运营导航</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojN2I4ZGYwO3N0b3Atb3BhY2l0eToxIiAvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5YjdiYzQ7c3RvcC1vcGFjaXR5OjEiIC8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0idXJsKCNncmFkaWVudCkiLz4KPHN2ZyB4PSI2IiB5PSI2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0xMiAyTDEzLjA5IDguMjZMMjAgOUwxNCAxNUwxNiAyMkwxMCAxNkw0IDIyTDYgMTVMMCA5TDYuOTEgOC4yNkwxMiAyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4KPC9zdmc+">
+    <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojN2I4ZGYwO3N0b3Atb3BhY2l0eToxIiAvPgo8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM5YjdiYzQ7c3RvcC1vcGFjaXR5OjEiIC8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0idXJsKCNncmFkaWVudCkiLz4KPHN2ZyB4PSI2IiB5PSI2IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0xMiAyTDEzLjA5IDguMjZMMjAgOUwxNCAxNUwxNiAyMkwxMCAxNkw0IDIyTDYgMTVMMCA5TDYuOTEgOC4yNkwxMiAyWiIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4KPC9zdmc+">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: '京东朗正体', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        /* 页头 */
+        .header {
+            background: linear-gradient(135deg, #7b8df5 0%, #9b7bc3 100%);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            padding: 3px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            margin-bottom: 3px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 13px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            line-height: 1.3;
+        }
+
+        /* 主容器 */
+        .main-container {
+            display: block;
+            max-width: 1400px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            min-height: calc(100vh - 96px);
+            position: relative;
+        }
+
+        /* 移动端主容器优化 */
+        @media (max-width: 768px) {
+            .main-container {
+                margin: 5px auto;
+                margin-left: auto;
+                margin-right: auto;
+                min-height: auto;
+            }
+        }
+
+        
+
+        /* 左侧导航 */
+        .sidebar {
+            width: 200px;
+            background: transparent;
+            border-right: 1px solid #e9ecef;
+            flex-shrink: 0;
+            padding: 0;
+            position: fixed;
+            top: 78px;
+            left: calc(50% - 700px);
+            height: calc(100vh - 78px - 150px);
+            overflow-y: auto;
+            z-index: 50;
+            /* 移动端优化 */
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        /* 移动端适配优化 */
+        @supports (-webkit-touch-callout: none) {
+            .sidebar.mobile-optimized {
+                bottom: var(--footer-height, 150px);
+                height: auto;
+            }
+        }
+
+        .nav-category {
+            padding: 0;
+            margin-top: 120px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 15px 20px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            border-radius: 8px;
+            background: transparent;
+            margin: 4px 12px;
+            transform: translateX(0);
+        }
+
+        .nav-item:hover {
+            color: #495057;
+            background: rgba(123, 141, 240, 0.08);
+            transform: translateX(8px);
+            box-shadow: 0 2px 8px rgba(123, 141, 240, 0.15);
+        }
+
+        .nav-item.active {
+            color: #7b8df0;
+            background: rgba(123, 141, 240, 0.12);
+            border-left: 4px solid #7b8df0;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(123, 141, 240, 0.2);
+            font-weight: 600;
+        }
+
+        .nav-item:active {
+            transform: translateX(4px) scale(0.98);
+            transition: all 0.1s ease;
+        }
+
+        /* 右侧内容区 */
+        .content {
+            flex: 1;
+            padding: 20px 30px;
+            background: transparent;
+            overflow-y: auto;
+            margin-left: 200px;
+        }
+
+        /* 所有分类垂直排列 */
+        .all-categories {
+            display: block;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+            scroll-margin-top: 80px;
+        }
+
+        .category-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3490dc;
+            font-weight: 600;
+        }
+
+        /* 二级分类 */
+        .level2-section {
+            margin-bottom: 40px;
+        }
+
+        .level2-title {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 20px;
+            padding: 8px 0;
+            font-weight: 600;
+            background: transparent;
+            border-left: 3px solid #74b9ff;
+            padding-left: 15px;
+        }
+
+        /* 三级分类 */
+        .level3-section {
+            margin-bottom: 30px;
+        }
+
+        .level3-title {
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 15px;
+            padding: 6px 0;
+            font-weight: 600;
+            background: transparent;
+            border-left: 2px solid #a8dadc;
+            padding-left: 12px;
+        }
+
+        /* 链接网格 - 每行8个 */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .link-item {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 8px 6px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #3490dc;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .link-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-color: #3490dc;
+        }
+
+        .link-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .link-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+        .link-desc {
+            font-size: 11px;
+            color: #6c757d;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 多页面指示器样式 */
+        .multi-page-indicator {
+            display: inline-block;
+            margin-left: 6px;
+            font-size: 14px;
+            color: #007bff;
+            animation: pulse 2s infinite;
+            cursor: help;
+        }
+
+        .multi-page-link:hover .multi-page-indicator {
+            color: #0056b3;
+            transform: scale(1.2);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* 自定义弹窗样式 */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .custom-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .page-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .page-item {
+            background: rgba(116, 185, 255, 0.1);
+            border: 1px solid rgba(116, 185, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .page-item:hover {
+            background: rgba(116, 185, 255, 0.15);
+            transform: translateX(4px);
+        }
+
+        .page-item.unchecked {
+            background: rgba(108, 117, 125, 0.1);
+            border-color: rgba(108, 117, 125, 0.2);
+            opacity: 0.6;
+        }
+
+        .page-item.unchecked:hover {
+            background: rgba(108, 117, 125, 0.15);
+        }
+
+        .page-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #74b9ff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .page-checkbox.checked {
+            background: #74b9ff;
+            border-color: #74b9ff;
+        }
+
+        .page-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .page-item.unchecked .page-checkbox {
+            border-color: #6c757d;
+            background: #f8f9fa;
+        }
+
+        .page-item-icon {
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .page-item-text {
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .page-item.unchecked .page-item-text {
+            color: #6c757d;
+        }
+
+        /* 单选模式样式 */
+        .single-select-modal .page-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .single-select-modal .page-item:hover {
+            background: rgba(116, 185, 255, 0.2);
+            transform: translateX(6px) scale(1.02);
+            box-shadow: 0 4px 12px rgba(116, 185, 255, 0.3);
+        }
+
+        .single-select-modal .page-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #74b9ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .single-select-modal .page-checkbox::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #74b9ff;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .single-select-modal .page-item:hover .page-checkbox::after {
+            opacity: 1;
+        }
+
+        .single-select-modal .modal-footer {
+            display: none;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #7b8df0 0%, #9b7bc4 100%);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(123, 141, 240, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+        }
+
+        .modal-btn-secondary:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .modal-btn-tertiary {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+        }
+
+        .modal-btn-tertiary:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+                max-width: none;
+                width: calc(100% - 40px);
+            }
+            
+            .modal-title {
+                font-size: 18px;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-btn {
+                width: 100%;
+            }
+        }
+
+        /* 页尾 */
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-top: 1px solid #dee2e6;
+            padding: 30px 0;
+            margin-top: 40px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 13px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 100;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-info {
+            margin-bottom: 15px;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #7b8df0, transparent);
+            margin: 20px auto;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #868e96;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: #7b8df0;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #5a6bcf;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            .links-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        
+
+        @media (max-width: 1024px) {
+            .main-container {
+                margin: 10px;
+                margin-left: 10px;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+                padding: 8px 0;
+                top: auto;
+                left: auto;
+                margin: 0;
+            }
+
+            .nav-category {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                justify-content: center;
+                padding: 8px 15px;
+                margin-top: 0;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+                margin: 0;
+                padding: 6px 12px;
+                border-radius: 15px;
+                background: rgba(123, 141, 240, 0.1);
+                border: 1px solid rgba(123, 141, 240, 0.2);
+                font-size: 13px;
+                flex: none;
+                line-height: 1.2;
+            }
+
+            .nav-item:hover,
+            .nav-item.active {
+                transform: none;
+                box-shadow: none;
+                border-left: none;
+            }
+
+            .nav-item.active {
+                background: rgba(123, 141, 240, 0.2);
+                border-color: #7b8df0;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .links-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .main-container {
+                margin: 0 10px;
+                margin-top: 0;
+                padding: 0;
+            }
+
+            .sidebar {
+                position: static !important;
+                width: 100%;
+                height: auto !important;
+                border-right: none;
+                border-bottom: none;
+                padding: 0;
+                margin: 0;
+                top: auto !important;
+                left: auto !important;
+                bottom: auto !important;
+                background: transparent;
+            }
+
+            .nav-category {
+                display: flex;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 8px;
+                justify-content: flex-start;
+                padding: 3px 8px;
+                margin: 0;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .nav-category::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+                margin: 0;
+                padding: 8px 16px;
+                border-radius: 8px;
+                background: transparent;
+                border: none;
+                font-size: 15px;
+                flex: none;
+                line-height: 1.2;
+                min-width: auto;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                color: #6c757d;
+                text-decoration: none;
+                font-weight: 500;
+                cursor: pointer;
+                position: relative;
+            }
+
+            .nav-item:hover {
+                color: #495057;
+                background: rgba(123, 141, 240, 0.08);
+                box-shadow: 0 2px 8px rgba(123, 141, 240, 0.15);
+            }
+
+            .nav-item.active {
+                color: #7b8df0;
+                background: rgba(123, 141, 240, 0.12);
+                border-left: 4px solid #7b8df0;
+                box-shadow: 0 4px 12px rgba(123, 141, 240, 0.2);
+                font-weight: 600;
+            }
+
+            .content {
+                padding: 15px 10px;
+                margin-top: 0;
+            }
+
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .link-item {
+                padding: 12px 8px;
+            }
+
+            .category-title {
+                font-size: 18px;
+            }
+
+            .level2-title {
+                font-size: 14px;
+            }
+
+            .tab-item {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+        }
+
+        /* 滚动条样式 */
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: #f8f9fa;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #dee2e6;
+            border-radius: 3px;
+        }
+
+        .content::-webkit-scrollbar-thumb:hover {
+            background: #adb5bd;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 日历样式 */
+        .calendar-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin: 0 auto 20px auto;
+            width: 95%;
+            max-width: 1000px;
+        }
+
+        .weekly-calendar {
+            width: 100%;
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+            border-radius: 12px;
+            overflow: hidden;
+            table-layout: fixed;
+        }
+
+        .weekly-calendar th {
+            background: #e3f2fd;
+            color: #495057;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid #bbdefb;
+        }
+
+        .weekly-calendar th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        .weekly-calendar th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        .weekly-calendar tr:last-child td:first-child {
+            border-bottom-left-radius: 12px;
+        }
+
+        .weekly-calendar tr:last-child td:last-child {
+            border-bottom-right-radius: 12px;
+        }
+
+        .time-header {
+            width: 100px;
+            min-width: 80px;
+        }
+
+        .day-header {
+            width: calc((100% - 100px) / 5);
+            min-width: 0;
+        }
+
+        .schedule-cell {
+            width: calc((100% - 100px) / 5);
+            min-width: 0;
+        }
+
+        .weekly-calendar td {
+            border: 1px solid #e9ecef;
+            padding: 0;
+            height: 40px;
+            vertical-align: top;
+            position: relative;
+        }
+
+        .time-cell {
+            background: #f8f9fa;
+            font-weight: 600;
+            text-align: center;
+            color: #495057;
+            font-size: 12px;
+            padding: 8px 4px;
+            border-right: 2px solid #dee2e6;
+        }
+
+        .schedule-cell {
+            background: #ffffff;
+            transition: all 0.2s ease;
+            min-height: 40px;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .schedule-cell.has-content {
+            background: rgba(123, 141, 240, 0.1);
+            border-left: 3px solid #7b8df0;
+        }
+
+        .schedule-content {
+            font-size: 12px;
+            line-height: 1.3;
+            color: #2c3e50;
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .schedule-cell.lunch-break {
+            background: #f8f9fa;
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        
+
+        /* 移动端日历适配 */
+        @media (max-width: 768px) {
+            .calendar-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .weekly-calendar {
+                min-width: 600px;
+            }
+
+            .weekly-calendar th,
+            .weekly-calendar td {
+                font-size: 11px;
+                padding: 6px 4px;
+            }
+
+            .time-header {
+                width: 80px;
+                min-width: 60px;
+            }
+
+            .schedule-input {
+                font-size: 11px;
+            }
+
+            .schedule-content {
+                font-size: 11px;
+            }
+
+            
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>支付支撑导航</h1>
+        <p>一站式运营效率提升平台</p>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧导航 -->
+        <nav class="sidebar">
+            <div class="nav-category">
+                <a href="#public" class="nav-item active"> 文档协同</a>
+                 <a href="#operations" class="nav-item">业务查单</a>
+                 <a href="#development" class="nav-item">运维监控</a>
+                <a href="#business" class="nav-item">公共导航</a>
+                <a href="#tools" class="nav-item">监控平台</a>
+                <a href="#docs" class="nav-item">文档资料</a>
+            </div>
+        </nav>
+
+        <!-- 右侧内容区 -->
+        <main class="content">
+            <div class="all-categories">
+                <!-- 协同 -->
+                <div class="category-section" id="public">
+                    <h2 class="category-title">文档协同</h2>
+                    
+                    <div class="level2-section">
+                        <h3 class="level2-title">支撑工作空间 / 应用文件夹直达</h3>
+                        <div class="links-grid">
+                            <a href="https://joyspace.jd.com/pages/pXOe1PHKuSIyC22EWcqZ" class="link-item" target="_blank">
+                                <div class="link-title">各类工作总结汇报集锦</div>
+                                <div class="link-desc">需求|规划|任务|材料</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/page/pIvuAFV3E2rzWvBvyhoq" class="link-item" target="_blank">
+                                <div class="link-title">常用地址</div>
+                                <div class="link-desc">常用地址索引</div>
+							</a>
+                            <a href="https://joyspace.jd.com/pages/7QmthG2VJjYpRAzhK7Mb" class="link-item" target="_blank">
+                                <div class="link-title">个人知识库</div>
+                                <div class="link-desc">yayi's</div>
+								</a>
+                            <a href="https://joyspace.jd.com/sheets/4uQXcpTkLXDI3wFxtD0E" class="link-item" target="_blank">
+                                <div class="link-title">待办</div>
+                                <div class="link-desc">To do list</div>
+								</a>
+                            <a href="https://joyspace.jd.com/pages/YjNVxc3s75py2Smh80Kb" class="link-item" target="_blank">
+                                <div class="link-title">会议速记</div>
+                                <div class="link-desc">会议|慧记</div>
+                            </a>
+							<a href="https://joyspace.jd.com/sheets/mtq8yQkThYRYcFHUlcvS" class="link-item" target="_blank">
+                                <div class="link-title">我的账密</div>
+                                <div class="link-desc">银联|网联|其他</div>
+                            </a>
+                            <a href="http://csgw.jd.com/console/ticketFront/ticket/TODO" class="link-item" target="_blank">
+                                <div class="link-title">工单系统</div>
+                                <div class="link-desc">科技工单</div>
+                            </a>
+                            <a href="https://ikbs-new.jd.com/learning" class="link-item" target="_blank">
+                                <div class="link-title">客服知识库</div>
+                                <div class="link-desc">客服|运营|工单</div>
+                            </a>
+							<a href="chadanshouce" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">常用手册js <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">查单|产品</div>
+								</a>
+                            <a href="tongdaopeizhi" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">常用通道配置 <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">渠道及路由配置</div>
+								</a>
+                            <a href="yewuliucheng" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">xbp <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">业务流程申请</div>
+                            </a>
+							 <a href="easybi" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">Easybi <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">常用数据看板</div>
+                            </a>
+							 <a href="xiesql" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">淑芬及SQL <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">写SQL|查日志|数据表</div>
+                            </a>
+							 <a href="heguizhenggai" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">合规整改 <span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">备案及交易上送</div>
+								 </a>
+                            <a href="https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M23600000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2hour%25M1id%25M225943d3e75a44c55ad9c2f5c35b442df_cp_1769050609760%25M1timeRange%25M2-6hours_now" class="link-item" target="_blank">
+                                <div class="link-title">合规整改拦截交易</div>
+                                <div class="link-desc">digger|网联|银联</div>
+                            </a>
+							 <a href="tuanjianjingfei" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">记账小孙<span class="multi-page-indicator" title="点击选择前置拆分应用文档">⚡</span></div>
+                                <div class="link-desc">团建费|赞助</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+				
+				<!-- 业务查单 -->
+                <div class="category-section" id="operations">
+                    <h2 class="category-title">业务查单</h2>
+                        <div class="level2-section">
+                            <h3 class="level2-title">网银在线</h3>
+                            <div class="links-grid">
+                                <a href="https://boss.jdfmgt.com/" class="link-item" target="_blank">
+                                    <div class="link-title">网银在线BOSS</div>
+                                    <div class="link-desc">BOSS后台</div>
+                                </a>
+                                <a href="https://master.jdfmgt.com/t5hx4j" class="link-item" target="_blank">
+                                    <div class="link-title">一站式查询</div>
+                                    <div class="link-desc">MAster</div>
+                                </a>
+                            <a href="https://master.jdfmgt.com/nh31el" class="link-item" target="_blank">
+                                <div class="link-title">京东支付内单交易</div>
+                                <div class="link-desc">交易单查询</div>
+                            </a>
+							 <a href="https://joyspace.jd.com/sheets/H9l2g28a9ku7vikscaxe" class="link-item" target="_blank">
+                                <div class="link-title">Master权限申请</div>
+                                <div class="link-desc">运营后台权限申请</div>
+                            </a>
+							<a href="https://pay-channel-test.jd.com/main.htm" class="link-item" target="_blank">
+                                <div class="link-title">加解密平台</div>
+                                <div class="link-desc">加解密</div>
+							</a>
+                            <a href="https://master.jdfmgt.com/jr8fmv" class="link-item" target="_blank">
+                                <div class="link-title">绑卡查询</div>
+                                <div class="link-desc">Master卡中心</div>
+							</a>
+                            <a href="https://master.jdfmgt.com/tzr8oy" class="link-item" target="_blank">
+                                <div class="link-title">大额转账</div>
+                                <div class="link-desc">大额转账信息及认款</div>
+							 </a>
+                </div>	
+                        <div class="level2-section">
+                            <h3 class="level2-title">800个系统</h3>
+                            <div class="links-grid">
+						    <a href="https://refaudit.jr.jd.com/showInfo.do" class="link-item" target="_blank">
+                                <div class="link-title">金融台账</div>
+                                <div class="link-desc">金融台账查询</div>
+                            </a>
+                            <a href="http://rferp.jdfin.local/refund/refundDataQuery.do" class="link-item" target="_blank">
+                                <div class="link-title">退款异步化</div>
+                                <div class="link-desc">退款异步化查询</div>
+                            </a>
+							<a href="https://7qb.jdfmgt.com/e-cny-op/paylist" class="link-item" target="_blank">
+                                <div class="link-title">数币查询平台</div>
+                                <div class="link-desc">数币</div>
+							</a>
+							<a href="https://7qb.jd.com/expansion/accountAssets" class="link-item" target="_blank">
+                                <div class="link-title">膨胀金查询</div>
+                                <div class="link-desc">膨胀金</div>
+							</a>
+							<a href="https://kyc.jd.com/app/idt/so-user-list" class="link-item" target="_blank">
+                                <div class="link-title">实名查询</div>
+                                <div class="link-desc">天境平台</div>  
+                            </a>	
+							 <a href="https://master.jdfmgt.com/msvh4j" class="link-item" target="_blank">
+                                <div class="link-title">新支付路由</div>
+                                <div class="link-desc">Master</div>
+                            </a>
+                            <a href="https://uniconfm.jd.com/uniconfig.do#" class="link-item" target="_blank">
+                                <div class="link-title">老支付路由</div>
+                                <div class="link-desc">老支付路由</div>
+                            </a>
+							<a href="http://uniroute.jd.com/uniconfig.do" class="link-item" target="_blank">
+                                <div class="link-title">外单路由</div>
+                                <div class="link-desc">外单路由</div>
+								</a>
+							<a href="https://cpayroute.jdfmgt.com/uniconfig.do?sso_service_ticket=BJ.10ec45f68d6949f99af9a64151a1d934&" class="link-item" target="_blank">
+                                <div class="link-title">闪付路由</div>
+                                <div class="link-desc">闪付路由</div>
+								</a>
+                            <a href="http://shanhai.jd.com/serviceControl/compManage" class="link-item" target="_blank">
+                                <div class="link-title">山海组件</div>
+                                <div class="link-desc">山海组件</div>
+                            </a>
+                            <a href="https://518.jd.com/#/sms_template_manage/" class="link-item" target="_blank">
+                                <div class="link-title">鹰眼</div>
+                                <div class="link-desc">发消息|微信网关等</div>
+								</a>
+                            <a href="http://skytree.jd.com/#/home/systemOps/jspSettleDetail" class="link-item" target="_blank">
+                                <div class="link-title">晴空塔</div>
+                                <div class="link-desc">零售二清查询</div>
+                            </a>
+                            <a href="https://om.jd.com/detail" class="link-item" target="_blank">
+                                <div class="link-title">零售订单查询</div>
+                                <div class="link-desc">查询零售订单详情</div>
+                            </a>
+                            <a href="https://orderbank.360buy.com/" class="link-item" target="_blank">
+                                <div class="link-title">零售台账查询</div>
+                                <div class="link-desc">查询订单商城台账</div>
+                            </a>
+                            <a href="http://order.control.jd.com/index#/home" class="link-item" target="_blank">
+                                <div class="link-title">零售订单指挥中心</div>
+                                <div class="link-desc">翻sendpay|订单文档</div>
+                            </a>
+                            <a href="https://7qb-erp.jd.com/bms-system/page-vLzD4Vao" class="link-item" target="_blank">
+                                <div class="link-title">用户行为轨迹查询</div>
+                                <div class="link-desc">行为轨迹BMS</div>
+                            </a>
+                            <a href="https://bizdata.clear.jd.com/#/home" class="link-item" target="_blank">
+                                <div class="link-title">投递项查询</div>
+                                <div class="link-desc">查询投递项详情</div>  
+                            </a>								
+                    </div>
+					
+                <!-- 运维监控 -->
+                <div class="category-section" id="development">
+                    <h2 class="category-title">运营监控 <a href="monitor.html" target="_blank" style="font-size: 14px; color: #ffffff; background: linear-gradient(135deg, #7b8df0 0%, #9b7bc4 100%); padding: 4px 12px; border-radius: 20px; text-decoration: none; margin-left: 15px; vertical-align: middle; font-weight: normal; box-shadow: 0 2px 6px rgba(123, 141, 240, 0.3);">进入 Monitor 页面 ➜</a></h2>
+                    
+                    <div class="level2-section">
+                        <h3 class="level2-title">业务监控 / 降本分析</h3>
+                        <div class="links-grid">
+                            <a href="dacubeizhanjiankong" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">总盯控大盘 <span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">流量链路|支付成功率</div>
+                            </a>
+                            <a href="https://aiops.jd.com/monitor/metricDashboard/9" class="link-item" target="_blank">
+                                <div class="link-title">智能运维平台</div>
+                                <div class="link-desc">基于SQL的监控告警</div>
+                            </a>
+                            <a href="https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F%5D1%E6%80%BB%E9%87%8F%25M1_n_refreshIntervalInEdit%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2273ca728750a448591cedce22417d4a4%25M1timeRange%25M2-10minutes_now" class="link-item" target="_blank">
+                                <div class="link-title">实时交易监控</div>
+                                <div class="link-desc">我的digger</div>
+                            </a>
+                            <a href="https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshIntervalInEdit%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M20bb3529ba4664b33830f1a4679fbff5a%25M1timeRange%25M2-3hours_now" class="link-item" target="_blank">
+                                <div class="link-title">拆分-对比监控</div>
+                                <div class="link-desc">前置拆分对比</div>
+                            </a>
+                            <a href="https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fid%25M27b3f8b3562214b1ea895ca53a8fce933_cp_1765788883640%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084" class="link-item" target="_blank">
+                                <div class="link-title">BCP监控</div>
+                                <div class="link-desc">BCP监控</div>
+                            </a>
+                            <a href="https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2905e6490bf74470c85d105be2e6b3b3a%25M1timeRange%25M2-3hours_now" class="link-item" target="_blank">
+                                <div class="link-title">日志降级大盘</div>
+                                <div class="link-desc">大促日志降级使用</div>
+                            </a>
+                        </div>
+                        <h3 class="level2-title">GOC业务监控</h3>
+                        <div class="links-grid">
+                            <a href="zhifuqianzhizhichengyudapan" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">前置支撑[业务] <span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">收银台|结算页|迁移</div>
+                            </a>
+                            <a href="sdkyuanshengshouyinyewupan" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">SDK收银[业务] <span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">SDK服务端</div>
+                            </a>
+                            <a href="webshouyinyewupan" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">WEB收银[业务] <span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">融合|PC</div>
+                            </a>
+                            <a href="jiaoyiyudapan" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">交易[业务]<span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">支付成功|退款</div>
+                            </a>
+                            <a href="zhichengyujiekoupan" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">前置支撑[接口]<span class="multi-page-indicator" title="点击可同时打开多个相关页面">⚡</span></div>
+                                <div class="link-desc">单个应用接口大盘</div>
+                            </a>
+                            <a href="https://digger.jd.com/bizMonitor/myMonitorItem?bizMonitor=%2Fbiz%2Fmonitor%2Flog%3F_n_pageNum%25M21%25M1_n_pageSize%25M2100%25M1monitorItemType%25M2detailData%25M1sources%25M2log" class="link-item" target="_blank">
+                                <div class="link-title">科技业务监控[入口]</div>
+                                <div class="link-desc">Digger提供</div>
+                            </a>
+                            <a href="https://dongmonitor.jd.com/biz/monitor/log" class="link-item" target="_blank">
+                                <div class="link-title">零售业务监控[入口]</div>
+                                <div class="link-desc">DongMonitor提供</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/BGIychgleFGiyMH8qA6Z" class="link-item" target="_blank">
+                                <div class="link-title">支撑监控体系建设</div>
+                                <div class="link-desc">文档入口</div>
+                            </a>
+                        </div>
+                    </div>
+                
+
+                <!-- 公共导航 -->
+                <div class="category-section" id="business">
+                    <h2 class="category-title">公共导航</h2>
+                    
+                    <div class="level2-section">
+                        <h3 class="level2-title">接入层</h3>
+                        <div class="links-grid">
+                            <a href="http://jddlb.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">JddLb </div>
+                                <div class="link-desc">京东科技接入层网关</div>
+                            </a>
+                            <a href="npxitongxuanzeqi" class="link-item multi-page-link" target="_blank">
+                                <div class="link-title">零售NP <span class="multi-page-indicator" title="点击选择NP系统">⚡</span></div>
+                                <div class="link-desc">NP入口|日志检索</div>
+                            </a>
+                            <a href="https://officeproxy.jd.com/app/nginx/MyReverseProxy" class="link-item" target="_blank">
+                                <div class="link-title">办公网反向代理平台</div>
+                                <div class="link-desc">办公网反向代理</div>
+                            </a>
+                            <a href="http://jen.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">JEN</div>
+                                <div class="link-desc">Nginx集群管理</div>
+                            </a>
+                            <a href="https://smartops.jd.com" class="link-item" target="_blank">
+                                <div class="link-title">VPN专线(思源)</div>
+                                <div class="link-desc">VPN专线(思源)</div>
+                            </a>
+                            <a href="https://cf.jd.com/pages/viewpage.action?pageId=904816820" class="link-item" target="_blank">
+                                <div class="link-title">科技网关</div>
+                                <div class="link-desc">外网场景|HTTP转JSF</div>
+                            </a>
+                            <a href="https://pay-open.jdfmgt.com/17f4oz8" class="link-item" target="_blank">
+                                <div class="link-title">黑洞网关 </div>
+                                <div class="link-desc">内网场景|HTTP转JSF</div>
+                            </a>
+                            <a href="http://color.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">Color网关</div>
+                                <div class="link-desc">零售toC|HTTP转JSF</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="level2-section">
+                        <h3 class="level2-title">应用层 / 中间件</h3>
+                        <div class="links-grid">
+                            <a href="https://schedule.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">定时任务Schedule</div>
+                                <div class="link-desc">科技定时任务平台</div>
+                            </a>
+                            <a href="https://pay-open.jdfmgt.com/y66o3d" class="link-item" target="_blank">
+                                <div class="link-title">TaskManager</div>
+                                <div class="link-desc">科技延迟任务平台</div>
+                            </a>
+                            <a href="http://ducc.jd.com" class="link-item" target="_blank">
+                                <div class="link-title">DUCC</div>
+                                <div class="link-desc">DUCC统一配置平台</div>
+                            </a>
+                            <a href="http://uniconfm.jd.com/uniconfig.do" class="link-item" target="_blank">
+                                <div class="link-title">内单统一配置</div>
+                                <div class="link-desc">内单统一配置|老路由</div>
+                            </a>
+                            <a href="http://uniroute.jd.com/uniconfig.do" class="link-item" target="_blank">
+                                <div class="link-title">外单统一配置</div>
+                                <div class="link-desc">外单统一配置</div>
+                            </a>
+                            <a href="http://cpayroute.jdfmgt.com/uniconfig.do" class="link-item" target="_blank">
+                                <div class="link-title">银联码统一配置</div>
+                                <div class="link-desc">也在外单</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/iI49tABAjsn87xnZDjhk" class="link-item" target="_blank">
+                                <div class="link-title">AKS</div>
+                                <div class="link-desc">AKS文档</div>
+                            </a>
+                            <a href="http://shanhai.jd.com/serviceControl/compManage" class="link-item" target="_blank">
+                                <div class="link-title">山海组件</div>
+                                <div class="link-desc">山海组件</div>
+                            </a>
+                            <a href="https://518.jd.com/#/sms_template_manage/" class="link-item" target="_blank">
+                                <div class="link-title">鹰眼</div>
+                                <div class="link-desc">发消息|微信网关等</div>
+                            </a>
+                            <a href="https://pay-open.jdfmgt.com/x7kv8b" class="link-item" target="_blank">
+                                <div class="link-title">支付UUID</div>
+                                <div class="link-desc">支付UUID</div>
+                            </a>
+                            <a href="https://multilingual-front-pro.local-pf.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">多语言平台</div>
+                                <div class="link-desc">多语言管理</div>
+                            </a>
+                            <a href="https://starmap.jd.com/cf_biz_log#/biz_log/log_index" class="link-item" target="_blank">
+                                <div class="link-title">日志流水组件</div>
+                                <div class="link-desc">消金日志流水组件</div>
+							</a>
+							 <a href="https://mer-op.jd.com/bms/devOpsMgt/preheatMgt" class="link-item" target="_blank">
+                                <div class="link-title">预热查询</div>
+                                <div class="link-desc">预热数据查询|重新预热</div>
+                            </a>
+                            <a href="https://master.jdfmgt.com/162ufhz" class="link-item" target="_blank">
+                                <div class="link-title">规则平台</div>
+                                <div class="link-desc">可取配置</div>
+
+                            </a>
+                        
+                        </div>
+                    </div>
+                    <div class="level2-section">
+                        <h3 class="level2-title">存储层</h3>
+                        
+                        <div class="level3-section">
+                            <h4 class="level3-title">Mysql</h4>
+                            <div class="links-grid">
+                                <a href="http://mydb.jdfmgt.com/" class="link-item" target="_blank">
+                                    <div class="link-title">MyDB查询</div>
+                                    <div class="link-desc">查数|注意查从库!</div>
+                                </a>
+                                <a href="http://mega.db.cbpmgt.com/" class="link-item" target="_blank">
+                                    <div class="link-title">MEGA查询</div>
+                                    <div class="link-desc">数据库信息查询</div>
+                                </a>
+                                <a href="http://stardb-guan-test.jdd-office-beta.local" class="link-item" target="_blank">
+                                    <div class="link-title">StarDB-测试</div>
+                                    <div class="link-desc">测试环境</div>
+                                </a>
+                                <a href="http://stardb-guan-dev.jdd-office-dev.local" class="link-item" target="_blank">
+                                    <div class="link-title">StarDB-开发</div>
+                                    <div class="link-desc">开发环境</div>
+                                </a>
+                                <a href="https://cf.jd.com/pages/viewpage.action?pageId=638152054" class="link-item" target="_blank">
+                                    <div class="link-title">CDS接入指南</div>
+                                    <div class="link-desc">CDS文档</div>
+                                </a>                               
+                            </div>
+                        </div>
+                        <div class="level3-section">
+                            <h4 class="level3-title">其他 : 数仓 / 缓存 / 报表</h4>
+                            <div class="links-grid">
+                                <a href="http://dp.jd.com/" class="link-item" target="_blank">
+                                    <div class="link-title">数仓:DP平台</div>
+                                    <div class="link-desc">数仓入口</div>
+                                </a>
+                                <a href="https://joyspace.jd.com/pages/HBNemdeIGvwKcB3eU13d" class="link-item" target="_blank">
+                                    <div class="link-title">数仓:Mysql入仓</div>
+                                    <div class="link-desc">Mysql入仓文档</div>
+                                </a>
+                                <a href="https://joyspace.jd.com/pages/AFYBtp8u2EeWfPn648eM" class="link-item" target="_blank">
+                                    <div class="link-title">数仓:CDS入仓</div>
+                                    <div class="link-desc">CDS入仓文档</div>
+                                </a>
+                                <a href="https://taishan.jd.com/jimdb/cluster/list" class="link-item" target="_blank">
+                                    <div class="link-title">JIMDB</div>
+                                    <div class="link-desc">零售技术|Redis2.x</div>
+                                </a>
+                                <a href="https://r2m.jd.com/" class="link-item" target="_blank">
+                                    <div class="link-title">R2M</div>
+                                    <div class="link-desc">科技技术|Redis3.x</div>
+                                </a>
+                                <a href="http://mqfilter.jd.com/#/" class="link-item" target="_blank">
+                                    <div class="link-title">MQ过滤平台</div>
+                                    <div class="link-desc">JMQ2过滤|不接新业务</div>
+                                </a>
+                                <a href="https://dashboard.jd.com/home" class="link-item" target="_blank">
+                                    <div class="link-title">Dashbord报表</div>
+                                    <div class="link-desc">零售报表平台|查JSF</div>
+                                </a>
+                               
+                            </div>
+                        </div>
+
+                </div>
+
+                <!-- 监控平台 -->
+                <div class="category-section" id="tools">
+                    <h2 class="category-title">监控平台</h2>
+                    
+                    <div class="level2-section">
+                        <h3 class="level2-title">业务层</h3>
+                        <div class="links-grid">
+                            <a href="https://biz-console.jd.com/biz/dashboard/biz?id=22bf040028eb4e7387ffb726a35df3fa&bgbu=3565262a11544b899c5b9ee2ebbd4084" class="link-item" target="_blank">
+                                <div class="link-title">GOC业务监控</div>
+                                <div class="link-desc">支撑域入口</div>
+                            </a>
+                            <a href="https://mer-op.jd.com/monitor/business/list" class="link-item" target="_blank">
+                                <div class="link-title">Bizm2</div>
+                                <div class="link-desc">bizm2业务监控</div>
+                            </a>
+                            <a href="https://jbirt.jd.com/#/DataDictionaryList" class="link-item" target="_blank">
+                                <div class="link-title">实时分析平台</div>
+                                <div class="link-desc">实时分析平台</div>
+                            </a>
+                            <a href="https://bi.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">BI报表</div>
+                                <div class="link-desc">BI报表</div>
+                            </a>
+                            <a href="http://dm.jd.com/#/" class="link-item" target="_blank">
+                                <div class="link-title">数据图谱</div>
+                                <div class="link-desc">数据图谱</div>
+                            </a>
+                            <a href="https://qidian.jd.com/workbench" class="link-item" target="_blank">
+                                <div class="link-title">奇点</div>
+                                <div class="link-desc">奇点</div>
+                            </a>
+                            <a href="https://grafana-payment.jdfmgt.com/?orgId=1" class="link-item" target="_blank">
+                                <div class="link-title">内单grafana</div>
+                                <div class="link-desc">告警压降等|监控废弃</div>
+                            </a>
+                             <a href="https://jk.jd.com/#/safe-guard/tieqiong" class="link-item" target="_blank">
+                                <div class="link-title">铁穹监控[入口]</div>
+                                <div class="link-desc">基于错误码</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="level2-section">
+                        <h3 class="level2-title">应用层</h3>
+                        <div class="links-grid">
+                            <a href="https://dongmonitor.jd.com/pfinder/index" class="link-item" target="_blank">
+                                <div class="link-title">DongMonitor</div>
+                                <div class="link-desc">Pfinder|UMP|MDC等</div>
+                            </a>
+                            <a href="https://sgm-server.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">SGM</div>
+                                <div class="link-desc">SGM服务端</div>
+                            </a>
+                            <a href="http://sgm-web.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">SGM-WEB</div>
+                                <div class="link-desc">H5监控</div>
+                            </a>
+                            <a href="http://uwc.jd.com/" class="link-item" target="_blank">
+                                <div class="link-title">UWC告警平台</div>
+                                <div class="link-desc">UWC告警平台</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="level2-section">
+                        <h3 class="level2-title">底层基建: DB / OS / Meachine</h3>
+                        <div class="links-grid">
+                            <a href="http://cleverdb.jdfmgt.com/#/dashboard" class="link-item" target="_blank">
+                                <div class="link-title">CleverDb</div>
+                                <div class="link-desc">监控数据库实时情况</div>
+                            </a>
+                            <a href="http://brolly.jdos.jd.com/app" class="link-item" target="_blank">
+                                <div class="link-title">JDOS智能监控 </div>
+                                <div class="link-desc">容器|配置告警</div>
+                            </a>
+                            <a href="http://brolly.jdos.jd.com/app" class="link-item" target="_blank">
+                                <div class="link-title">JDOS智能监控 </div>
+                                <div class="link-desc">pod监控</div>
+                            </a>
+                        </div>
+                    </div>
+
+                   
+                </div>
+
+                <!-- 文档资料 -->
+                <div class="category-section" id="docs">
+                    <h2 class="category-title">文档资料：平台 / 文档 / 知识库</h2>
+                    
+                    <div class="level2-section">
+                        <h3 class="level2-title">技术文档</h3>
+                        <div class="links-grid">
+                            <a href="https://autobots.jd.com/team/private/agent" class="link-item" target="_blank">
+                                <div class="link-title">AI:autobots</div>
+                                <div class="link-desc">autobots</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/P1kpM35TmPBtjVOoWtNt" class="link-item" target="_blank">
+                                <div class="link-title">金融公网出口IP</div>
+                                <div class="link-desc">金融公网出口IP</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/S5hXLXMPbz3losENEZDE?block=Ad5Sc7" class="link-item" target="_blank">
+                                <div class="link-title">日志清理工具</div>
+                                <div class="link-desc">运维提供日志清理</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/ykEuOiw6gJfsbhlxEscw" class="link-item" target="_blank">
+                                <div class="link-title">事故定责</div>
+                                <div class="link-desc">规范</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/sheets/U2IPRGZAgWYeKIylE2TK" class="link-item" target="_blank">
+                                <div class="link-title">领域应用</div>
+                                <div class="link-desc">技委会统计金科领域</div>
+                            </a>
+                            <a href="https://c4model.com/" class="link-item" target="_blank">
+                                <div class="link-title">C4模型</div>
+                                <div class="link-desc">C4模型介绍</div>
+                            </a>
+                          
+                        </div>
+                    </div>
+
+                    <div class="level2-section">
+                        <h3 class="level2-title">接口文档</h3>
+                        <div class="links-grid">
+                            <a href="https://joyspace.jd.com/teams/KTHLYZg1KWziLVH0IGvt/bsd3bqOfsNeHeBkqXbyY" class="link-item" target="_blank">
+                                <div class="link-title">收银台前置接口</div>
+                                <div class="link-desc">收银台</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/teams/KTHLYZg1KWziLVH0IGvt/U1hePOz0TdrLi0rPsLBb" class="link-item" target="_blank">
+                                <div class="link-title">结算页前置接口</div>
+                                <div class="link-desc">结算页</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/teams/KTHLYZg1KWziLVH0IGvt/2wz5m6Q1wDj7QPyFsxRS" class="link-item" target="_blank">
+                                <div class="link-title">SDK接口</div>
+                                <div class="link-desc">SDK接口文档</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/teams/KTHLYZg1KWziLVH0IGvt/arBCzNKvkmecyWRM9hGT" class="link-item" target="_blank">
+                                <div class="link-title">交易接口</div>
+                                <div class="link-desc">内单交易接口文档</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/teams/KTHLYZg1KWziLVH0IGvt/OOMbcHVr85uPpeIVO8hd" class="link-item" target="_blank">
+                                <div class="link-title">PayUser接口</div>
+                                <div class="link-desc">PayUser接口文档</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/sheets/uoO7VKdzZxlIj76J3pDp" class="link-item" target="_blank">
+                                <div class="link-title">支撑域投递项</div>
+                                <div class="link-desc">投递项字典规范</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/teams/D7yXkNsKEyWtZ3mMMqs4J/GZhhHlvLtxUgO2tmAV0g" class="link-item" target="_blank">
+                                <div class="link-title">网银在线接口</div>
+                                <div class="link-desc">商户接口文档</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/ABkrmFuXjIp0hlTuQ8dy" class="link-item" target="_blank">
+                                <div class="link-title">前置MQ文档</div>
+                                <div class="link-desc">前置MQ接口</div>
+                            </a>
+                            <a href="https://joyspace.jd.com/pages/CADvqhKfaOdrRNjTRRCT" class="link-item" target="_blank">
+                                <div class="link-title">收银台前置能力清单</div>
+                                <div class="link-desc">页面与接口对应</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+    
+    <!-- 页尾 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p><strong>支付支撑导航</strong> - 为效率而生</p>
+                <p>感谢研发大大提供的代码</p>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-links">
+                <a href="https://hr.jd.com/myhr/task" target="_blank">JOY HR</a>
+                <a href="http://xingyun.jd.com/" target="_blank">行云</a>
+                <a href="http://manage-apportion.jr.jd.com/#/hc/hcWriteData?id=2598&showType=show" target="_blank">成本分摊</a>
+                <a href="https://pay-open.jdfmgt.com/2s60qn">pay-open</a>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>© 2026 WBL | 内部使用 | 持续更新中</p>
+                <p>如有问题，你没有问题 
+                    <a href="timline://chat/?topin=changjiangzhou" style="text-decoration: none;">
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自定义弹窗 -->
+    <div id="customModal" class="custom-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>⚡</span>
+                    <span id="modalTitle">多页面打开确认</span>
+                </div>
+                <div class="modal-subtitle" id="modalSubtitle">即将为您同时打开多个相关页面</div>
+            </div>
+            <div class="modal-body">
+                <div class="popup-tip" style="
+                    background: rgba(255, 193, 7, 0.1);
+                    border: 1px solid rgba(255, 193, 7, 0.3);
+                    border-radius: 6px;
+                    padding: 10px 12px;
+                    margin-bottom: 15px;
+                    font-size: 12px;
+                    color: #856404;
+                    line-height: 1.4;
+                ">
+                    💡 <strong>提示：</strong>为避免浏览器拦截弹窗，请在浏览器设置中允许此网站的弹出式窗口，或在弹出拦截提示时点击"允许"。
+                </div>
+                <ul class="page-list" id="pageList">
+                    <!-- 页面列表将通过JavaScript动态生成 -->
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" id="modalCancel">取消</button>
+                <button class="modal-btn modal-btn-tertiary" id="modalInvert">反选</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确认打开</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航切换功能
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有活动状态
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    
+                    // 添加当前活动状态
+                    this.classList.add('active');
+                    
+                    // 滚动到对应的分类区域
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 计算滚动位置，使目标元素在视窗中央
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const elementTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        const offsetPosition = elementTop - headerHeight - 50;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            
+
+            // 滚动时更新导航状态
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.category-section');
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    if (sectionTop <= headerHeight + 100) {
+                        currentSection = section.id;
+                    }
+                });
+                
+                if (currentSection) {
+                    navItems.forEach(nav => {
+                        nav.classList.remove('active');
+                        if (nav.getAttribute('href') === '#' + currentSection) {
+                            nav.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // 多页面打开功能
+            function openMultiplePages(urls) {
+                let successCount = 0;
+                let failedUrls = [];
+                
+                // 首先尝试立即打开第一个页面（最不容易被拦截）
+                const firstWindow = window.open(urls[0], '_blank');
+                if (firstWindow) {
+                    successCount++;
+                } else {
+                    failedUrls.push(urls[0]);
+                }
+                
+                // 剩余页面使用较短的延时
+                urls.slice(1).forEach((url, index) => {
+                    setTimeout(() => {
+                        const newWindow = window.open(url, '_blank');
+                        if (newWindow) {
+                            successCount++;
+                        } else {
+                            failedUrls.push(url);
+                        }
+                        
+                        // 如果是最后一个页面，检查是否有失败的
+                        if (index === urls.length - 2) {
+                            setTimeout(() => {
+                                if (failedUrls.length > 0) {
+                                    showPopupBlockedNotification(failedUrls, successCount, urls.length);
+                                } else {
+                                    showSuccessNotification(urls.length);
+                                }
+                            }, 100);
+                        }
+                    }, (index + 1) * 50); // 减少延时到50ms
+                });
+            }
+            
+            // 显示弹窗被拦截的通知
+            function showPopupBlockedNotification(failedUrls, successCount, totalCount) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 10000;
+                    max-width: 350px;
+                    font-size: 14px;
+                    line-height: 1.4;
+                `;
+                
+                notification.innerHTML = `
+                    <div style="font-weight: 600; margin-bottom: 8px;">⚠️ 部分页面被浏览器拦截</div>
+                    <div style="margin-bottom: 10px;">成功打开 ${successCount}/${totalCount} 个页面</div>
+                    <button id="retryPopups" style="
+                        background: rgba(255,255,255,0.2);
+                        border: 1px solid rgba(255,255,255,0.3);
+                        color: white;
+                        padding: 6px 12px;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-size: 12px;
+                        margin-right: 8px;
+                    ">重试打开</button>
+                    <button id="closeNotification" style="
+                        background: rgba(255,255,255,0.2);
+                        border: 1px solid rgba(255,255,255,0.3);
+                        color: white;
+                        padding: 6px 12px;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        font-size: 12px;
+                    ">关闭</button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // 重试按钮事件
+                document.getElementById('retryPopups').addEventListener('click', () => {
+                    document.body.removeChild(notification);
+                    openMultiplePages(failedUrls);
+                });
+                
+                // 关闭按钮事件
+                document.getElementById('closeNotification').addEventListener('click', () => {
+                    document.body.removeChild(notification);
+                });
+                
+                // 10秒后自动关闭
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 10000);
+            }
+            
+            // 显示成功通知
+            function showSuccessNotification(count) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 10000;
+                    font-size: 14px;
+                    font-weight: 600;
+                `;
+                
+                notification.innerHTML = `✅ 成功打开 ${count} 个监控页面`;
+                
+                document.body.appendChild(notification);
+                
+                // 3秒后自动关闭
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+
+            // 自定义弹窗功能
+            function showCustomModal(config) {
+                const modal = document.getElementById('customModal');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalSubtitle = document.getElementById('modalSubtitle');
+                const pageList = document.getElementById('pageList');
+                const modalConfirm = document.getElementById('modalConfirm');
+                const modalCancel = document.getElementById('modalCancel');
+                const modalInvert = document.getElementById('modalInvert');
+
+                // 设置弹窗内容
+                modalTitle.textContent = config.title;
+                modalSubtitle.textContent = config.subtitle;
+
+                // 检查是否为单选模式
+                const isSingleSelect = config.singleSelect === true;
+                
+                // 为弹窗添加单选模式样式
+                if (isSingleSelect) {
+                    modal.classList.add('single-select-modal');
+                    modalInvert.style.display = 'none'; // 单选模式下隐藏反选按钮
+                } else {
+                    modal.classList.remove('single-select-modal');
+                    modalInvert.style.display = 'inline-block'; // 多选模式下显示反选按钮
+                }
+
+                // 清空并重新生成页面列表
+                pageList.innerHTML = '';
+                config.pages.forEach((page, index) => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'page-item';
+                    listItem.dataset.index = index;
+                    
+                    if (isSingleSelect) {
+                        // 单选模式：使用单选框样式，默认不选中
+                        listItem.dataset.checked = 'false';
+                        listItem.innerHTML = `
+                            <div class="page-checkbox"></div>
+                            <span class="page-item-icon">🔗</span>
+                            <span class="page-item-text">${page.name}</span>
+                        `;
+                        
+                        // 单选模式：点击直接打开并关闭弹窗
+                        listItem.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            modal.classList.remove('show');
+                            window.open(page.url, '_blank');
+                        });
+                    } else {
+                        // 多选模式：使用复选框样式，根据配置决定默认状态
+                        const isDefaultChecked = !config.defaultUnchecked; // 如果配置了defaultUnchecked为true，则默认不选中
+                        listItem.dataset.checked = isDefaultChecked ? 'true' : 'false';
+                        
+                        if (isDefaultChecked) {
+                            listItem.innerHTML = `
+                                <div class="page-checkbox checked"></div>
+                                <span class="page-item-icon">🔗</span>
+                                <span class="page-item-text">${page.name}</span>
+                            `;
+                        } else {
+                            listItem.classList.add('unchecked');
+                            listItem.innerHTML = `
+                                <div class="page-checkbox"></div>
+                                <span class="page-item-icon">🔗</span>
+                                <span class="page-item-text">${page.name}</span>
+                            `;
+                        }
+                        
+                        // 多选模式：点击切换选择状态
+                        listItem.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            togglePageSelection(listItem);
+                        });
+                    }
+                    
+                    pageList.appendChild(listItem);
+                });
+
+                // 显示弹窗
+                modal.classList.add('show');
+                
+                // 只在多选模式下初始化确认按钮文本
+                if (!isSingleSelect) {
+                    updateConfirmButtonText();
+                }
+
+                // 返回Promise以便处理用户选择
+                return new Promise((resolve) => {
+                    const handleConfirm = () => {
+                        // 获取选中的页面
+                        const selectedPages = getSelectedPages(config.pages);
+                        modal.classList.remove('show');
+                        cleanup();
+                        resolve({ confirmed: true, selectedPages });
+                    };
+
+                    const handleCancel = () => {
+                        modal.classList.remove('show');
+                        cleanup();
+                        resolve({ confirmed: false, selectedPages: [] });
+                    };
+
+                    const handleInvert = () => {
+                        // 获取所有页面项
+                        const pageItems = document.querySelectorAll('.page-item');
+                        pageItems.forEach(item => {
+                            const checkbox = item.querySelector('.page-checkbox');
+                            const isChecked = item.dataset.checked === 'true';
+                            
+                            // 反转选中状态
+                            item.dataset.checked = isChecked ? 'false' : 'true';
+                            
+                            // 更新视觉样式 - 使用正确的类名
+                            if (isChecked) {
+                                // 从选中变为未选中
+                                item.classList.add('unchecked');
+                                checkbox.classList.remove('checked');
+                            } else {
+                                // 从未选中变为选中
+                                item.classList.remove('unchecked');
+                                checkbox.classList.add('checked');
+                            }
+                        });
+                        
+                        // 更新确认按钮文本
+                        updateConfirmButtonText();
+                    };
+
+                    const handleClickOutside = (e) => {
+                        if (e.target === modal) {
+                            handleCancel();
+                        }
+                    };
+
+                    const cleanup = () => {
+                        modalConfirm.removeEventListener('click', handleConfirm);
+                        modalCancel.removeEventListener('click', handleCancel);
+                        modalInvert.removeEventListener('click', handleInvert);
+                        modal.removeEventListener('click', handleClickOutside);
+                    };
+
+                    modalConfirm.addEventListener('click', handleConfirm);
+                    modalCancel.addEventListener('click', handleCancel);
+                    modalInvert.addEventListener('click', handleInvert);
+                    modal.addEventListener('click', handleClickOutside);
+                });
+            }
+
+            // 切换页面选择状态
+            function togglePageSelection(listItem) {
+                const checkbox = listItem.querySelector('.page-checkbox');
+                const isChecked = listItem.dataset.checked === 'true';
+                
+                if (isChecked) {
+                    // 取消选中
+                    listItem.dataset.checked = 'false';
+                    listItem.classList.add('unchecked');
+                    checkbox.classList.remove('checked');
+                } else {
+                    // 选中
+                    listItem.dataset.checked = 'true';
+                    listItem.classList.remove('unchecked');
+                    checkbox.classList.add('checked');
+                }
+                
+                // 更新确认按钮文本
+                updateConfirmButtonText();
+            }
+
+            // 获取选中的页面
+            function getSelectedPages(allPages) {
+                const pageItems = document.querySelectorAll('.page-item');
+                const selectedPages = [];
+                
+                pageItems.forEach((item, index) => {
+                    if (item.dataset.checked === 'true') {
+                        selectedPages.push(allPages[index]);
+                    }
+                });
+                
+                return selectedPages;
+            }
+
+            // 更新确认按钮文本
+            function updateConfirmButtonText() {
+                const modalConfirm = document.getElementById('modalConfirm');
+                const selectedCount = document.querySelectorAll('.page-item[data-checked="true"]').length;
+                const totalCount = document.querySelectorAll('.page-item').length;
+                
+                if (selectedCount === 0) {
+                    modalConfirm.textContent = '确认打开';
+                    modalConfirm.style.opacity = '0.5';
+                    modalConfirm.style.cursor = 'not-allowed';
+                } else {
+                    modalConfirm.textContent = `确认打开 (${selectedCount}/${totalCount})`;
+                    modalConfirm.style.opacity = '1';
+                    modalConfirm.style.cursor = 'pointer';
+                }
+            }
+
+            // 为特定链接添加多页面打开功能
+            const multiPageLinks = {
+                'tongdaopeizhi': {
+                    title: '常用通道配置路径选择',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+					{
+                            name: '观澜',
+                            url: 'https://uni-op.jd.com/guanlan/channel/access'
+                        },
+                        {
+                            name: '金路',
+                            url: 'https://master.jdfmgt.com/1qebxg7'
+                        },
+					{
+                            name: '开量记录',
+                            url: 'https://joyspace.jd.com/sheets/lqg1ZjrtjsdOQ9jgMA8h'
+                        },
+                        {
+                            name: '大额路由',
+                            url: 'http://largechannel.jr.jd.com/uniconfig.do'
+                        },
+                        {
+                            name: '签约切量',
+                            url: 'https://master.jdfmgt.com/1lyrewx'
+                        },
+                        {
+                            name: '签约关系共享',
+                            url: 'https://master.jdfmgt.com/l4g7em'
+                        },
+                        {
+                            name: '卡bin路由',
+                            url: 'https://master.jdfmgt.com/j389lk'
+                        },
+                        {
+                            name: '错误码重试',
+                            url: 'https://master.jdfmgt.com/1c9a1nz'
+                        },
+                        {
+                            name: '错误码平台',
+                            url: 'https://pay-open.jdfmgt.com/y0r6qg'
+                        }
+                    ]
+                },
+				'yewuliucheng': {
+                    title: '常用xbp路径',
+                    subtitle: '请选择要访问的xbp菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: 'xbp首页',
+                            url: 'https://xbp.jd.com/console'
+                        },
+                        {
+                            name: '通道配置及切量',
+                            url: 'https://xbp.jd.com/90/apply/29103'
+                        },
+						{
+                            name: '整体性调整',
+                            url: 'https://xbp.jd.com/90/apply/31033'
+                        },
+                        {
+                            name: '通道新上线配置',
+                            url: 'https://xbp.jd.com/90/apply/29095'
+                        },
+                        {
+                            name: '错误码重试配置xbp',
+                            url: 'http://xbp.jd.com/90/apply/27218'
+                        },
+                        {
+                            name: '支付运营配置申请xbp（错误码配置）',
+                            url: 'https://xbp.jd.com/90/apply/25665'
+                        },
+						{
+                            name: '对公快捷配置xbp',
+                            url: 'https://xbp.jd.com/90/apply/29313'
+                        },
+                    ]
+                },
+				'chadanshouce': {
+                    title: '常用查单手册汇集',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+						 {
+                            name: '运营查单问题汇总yy',
+                            url: 'https://joyspace.jd.com/pages/K0YS8Hi2WWr4KEJnS6y4'
+                        },
+						{
+                            name: '分账问题处理yy',
+                            url: 'https://joyspace.jd.com/h/personal/pages/IXqIeqYepYL6vyYnBDXE'
+                        },	
+						{
+                            name: '错误码配置yy',
+                            url: 'https://joyspace.jd.com/h/personal/pages/WCkMXslM6LTIP89pJhmx'
+                        },
+						{
+                            name: '线上退款问题答疑yf',
+                            url: 'https://joyspace.jd.com/pages/u3pfb9LpFFbKk94aG8fX'
+                        },	
+						{
+                            name: '错误码平台应用xbp-yf',
+                            url: 'https://xbp.jd.com/79/apply/13157'
+                        },	
+						{
+                            name: '错误码平台应用行云yf',
+                            url: 'http://xingyun.jd.com/jdosCD/ls/apps'
+                        },	
+                    ]
+                },
+				'easybi': {
+                    title: '常用通道配置路径选择',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: 'Easybi主页',
+                            url: 'https://easybi.jd.com/beta/#/workstation'
+                        },
+						{
+                            name: '特计通道bi',
+                            url: 'https://easybi.jd.com/preview/1088434?system=bi-new'
+                        },
+						 {
+                            name: '订单核心宽表bi',
+                            url: 'https://easybi.jd.com/preview/1244151?system=bi-new'
+                        },
+						{
+                            name: '交易速查bi',
+                            url: 'https://easybi.jd.com/preview/1172683?system=bi-new'
+                        },
+						 {
+                            name: '报文明细bi',
+                            url: 'https://easybi.jd.com/preview/1121427?system=bi-new'
+                        },
+						{
+                            name: '渠道交易明细bi',
+                            url: 'https://easybi.jd.com/preview/1106675?system=bi-new'
+                        },
+						{
+                            name: '各类交易查询bi',
+                            url: 'https://easybi.jd.com/preview/1089430?system=bi-new&sheet-id=lNeWnJ1p9F'
+                        },
+						{
+                            name: '支付枚举交易ins',
+                            url: 'https://ine.jd.com/portalDetail?location=%252Fdetail%253FportalUuid%253D20211122143031511247544858946828%2523e2fea79126e9fce518890df73ab88224'
+                        },
+                    ]
+                },
+				'xiesql': {
+                    title: '常用通道配置路径选择',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: '写SQL',
+                            url: 'http://dp.jd.com/query/index.html#/offlineBeta'
+                        },
+						{
+                            name: '查日志',
+                            url: 'http://digger.jd.com/appLog/logSearch?startTime=1769011997169&endTime=1769012897169&dir=desc&start=0&length=10'
+                        },
+						{
+                            name: '生产库myDB',
+                            url: 'https://mydb.jdfmgt.com/'
+                        },
+						{
+                            name: '星图数据库',
+                            url: 'http://dp.jd.com/xingtu/model-metadata/index'
+                        },
+						{
+                            name: '订单宽表数据库',
+                            url: 'http://dp.jd.com/xingtu/model-metadata/model-metadata-detail/detail?cluster=dcjdtros&dbName=idm&tbName=idm_f02_pay_js_trade_ordr_i_d&tbId=36163260&activeTabKey=1'
+                        },
+						{
+                            name: '日志应用查询',
+                            url: 'https://joyspace.jd.com/h/personal/pages/bYDfJF1ZoT9MQQkjGFZM'
+                        },
+                    ]
+                },
+				'heguizhenggai': {
+                    title: '合规整改相关选择',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: '合规整改bi',
+                            url: 'https://easybi.jd.com/preview/1109021?system=bi-new'
+                        },
+						{
+                            name: '合规整改智能体',
+                            url: 'https://autobots.jd.com/chat/61813?version=d7210fbe70c740c08e188dc46740c68a'
+                        },
+						{
+                            name: 'boss网联备案',
+                            url: 'https://7qb.jdfmgt.com/mpManager/merchant-submission-record'
+                        },
+						{
+                            name: 'boss银联备案',
+                            url: 'https://mer-pt.jd.com/merchantReportRecord.html?ticket=8f210737b5c8b1f3e2d28a8039cd8fb0'
+                        },
+						{
+                            name: '堡垒机（网联何时可以不用堡垒机）',
+                            url: 'http://taishan.jd.com/bastion/terminal'
+                        },
+						{
+                            name: '银联一窗办',
+                            url: 'https://pcs.unionpay.com/ycb/pcweb/index.html'
+                        },
+						{
+                            name: '银联入网平台',
+                            url: 'https://pcs.unionpay.com/mcmweb/login'
+                        },
+						{
+                            name: '银联数字化风控',
+                            url: 'https://pcs.unionpay.com/risk/login'
+                        },
+                    ]
+                },
+				'tuanjianjingfei': {
+                    title: '团建费呀 多多益善',
+                    subtitle: '请选择要访问的配置菜单',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: '团建经费账单',
+                            url: 'https://joyspace.jd.com/sheets/bIIz6k72SEQLXLy9qvE5'
+                        },
+						{
+                            name: '公司团建费',
+                            url: 'http://ebs.jd.com/OA_HTML/OA.jsp?OAFunc=OAHOMEPAGE'
+                        },
+                    ]
+                },
+                'dacubeizhanjiankong': {
+                    title: '总盯控大盘',
+                    subtitle: '即将为您同时打开以下大促监控相关页面',
+                    pages: [
+                        {
+                            name: '京东零售监控大屏',
+                            url: 'https://jdvision.jd.com/jdv/view?release=ab7305228a2143f19ed5e4a59626796e'
+                        },
+                        {
+                            name: '支付主链路大屏',
+                            url: 'https://psp-jk.jd.com/screen/home?id=3'
+                        },
+                        {
+                            name: '支付生态主链路大屏',
+                            url: 'https://psp-jk.jd.com/screen/home?id=18'
+                        },
+                        {
+                            name: '网银在线核心监控屏',
+                            url: 'https://psp-jk.jd.com/screen/home?id=2'
+                        },
+                        {
+                            name: '京东科技链路大盘',
+                            url: 'https://dongmonitor.jd.com/dm/overview/technology?angleView=linkApp&uuid=1968217870059962368&monitorIndex=total_invokes%25252Ctotal_errors%25252Cavailability&angleViewIn=topy&monitorType=system_monitor&pfinderDataSelect=_AGT%25253Apro%25252Cgray%25253BDM%25253A6&machineViewIn=chart&time=&linkMonitorType=overview&id=X6MLV5kBa8QI2IVaskxI&viewMode=true&isViewMode=true&__headless__=true&hideDataSelect=1'
+                        },
+                        {
+                            name: '内单支付成功率(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2d8a50fef4ae546ca92654b88a44dc9ad%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '内单支付成功量(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2212213d261ad4feb87f6eadbf531d864%25M1timeRange%25M2-3hours_now'
+                        }
+                    ]
+                },
+                'zhifuqianzhiyewu': {
+                    title: '前置业务[业务]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: '新结算页前置(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2ce0cb6800854437cb502d4711634993b%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '老结算页前置(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M26ef0c0e77f4548448a0c550687d86ac7%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '收银台前置(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2317397ec5fb64c8a8e56ba43043e8cb2%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '企业前置(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2a1ff00acaff143769bc20bf1cfd58941_cp_1758708885161%25M1timeRange%25M2-3hours_now'
+                        }
+                    ]
+                },
+                'zhifuqianzhizhichengyudapan': {
+                    title: '前置支撑[业务]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: '可取/(收银台&结算页)(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2dcfe4341018e45b8a5b840af17285e4e%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '策略/收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2e8e0778a9c5b4f6d860fe044f96cf147_cp_1759424133354'
+                        },
+                        {
+                            name: '策略/结算页(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M20b7d846281924c8d815f52b0d60fc647'
+                        },
+                        {
+                            name: '策略/独立化迁移(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M260be5fd9a76e445b85034b293a5c8942'
+                        },
+                        {
+                            name: '策略/缓存穿透率(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2fd4caa218ab147968f55aad3e4fc52a2_cp_1762506313559%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支撑域错误码(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2501f72dbcca94fe9bb3986d14cf6ea81%25M1timeRange%25M2-3hours_now'
+                        }
+                    ]
+                },'sdkyuanshengshouyinyewupan': {
+                    title: 'SDK收银[业务]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: 'SDK总盯盘(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2954bb9579cba4be8ba980402fff48547_cp_1759130445843%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'SDK/结算页(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2954bb9579cba4be8ba980402fff48547%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'SDK/黄流收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2954bb9579cba4be8ba980402fff48547_cp_1759131911056%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'SDK/融合收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2954bb9579cba4be8ba980402fff48547_cp_1759136847434%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'SDK/外单收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2954bb9579cba4be8ba980402fff48547_cp_1759213285110%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付SDK客户端(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2a3050b471d424305b57068409e9eb553%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付成功引导(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2bdf8c8ecdd3c48b49b80b732dc35574a_cp_1759314927060%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付失败推荐(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M276157cc673a742978cb9508efb2e0b57_cp_1759414498811%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '核验服务(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2997c4bfed9df458d930754a5ca54f4bc%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '绑卡服务(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2bc65ce2abad84f8c804df6ec61a3766c_cp_1759325530953%25M1timeRange%25M2-3hours_now'
+                        }
+                    ]
+                },'webshouyinyewupan': {
+                    title: 'WEB收银[业务]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: '融合收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M27a78ca2c799e4e4fa5fab54f35f4b814%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'PC收银台/黄流(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M253600e6b749e440ab4c10387158294ae%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: 'PC收银台/科技(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M253600e6b749e440ab4c10387158294ae_cp_1760100951795%25M1timeRange%25M2-3hours_now'
+                        }
+                    ]
+                },'jiaoyiyudapan': {
+                    title: '交易[业务]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: '支付成功率/支付工具|收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2d8a50fef4ae546ca92654b88a44dc9ad%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付成功率/支付枚举(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2300000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2d8a50fef4ae546ca92654b88a44dc9ad_cp_1760361499071%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付成功量/支付工具|收银台(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2212213d261ad4feb87f6eadbf531d864%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付成功量/支付枚举(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M2-1%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2212213d261ad4feb87f6eadbf531d864_cp_1760362301465%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付链路耗时(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M27f8c02a04c674333b1c04be812dbcebe_cp_1762149905207'
+                        },
+                        {
+                            name: '支付平均耗时(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2bdf6c0c742d74fc2b3fc4cc7ef26d39a'
+                        },
+                        {
+                            name: '支付错误码占比(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2de2600c671494756997fbffaf7e9d970'
+                        },
+                        {
+                            name: '支付错误码量(近3小时)',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2bead1a6fc8e340c1a3890f3484a60d4c'
+                        }
+                    ]
+                },
+                'zhichengyujiekoupan': {
+                    title: '前置支撑[接口]',
+                    subtitle: '即将为您同时打开以下被选择的相关页面',
+                    defaultUnchecked: true, // 默认都不选择
+                    pages: [
+                        {
+                            name: 'PayUser',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2db7eb081bb1544d391159949915f8c3d%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '预热',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2c6cde0b482a84735b8a15eae16dad165%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '金融订单本地化',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2d2e4f92f7d854caeabcbee9eded5a219%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '支付路由',
+                            url: 'https://taishan.jd.com/dashboard/detail?_n_refreshInterval=60000&granularity=minute&id=hqWue5IBkUAoeNpQ6d49&timeRange=-3hours_now'
+                        },
+                        {
+                            name: '拆分-数币前置',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M27d3aa68f7b164e6199a9154dadaa4184'
+                        },
+                        {
+                            name: '拆分-策略平台',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2fd4caa218ab147968f55aad3e4fc52a2'
+                        },
+                        {
+                            name: '拆分-策略缓存',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2fd4caa218ab147968f55aad3e4fc52a2_cp_1762506313559'
+                        },
+                        {
+                            name: '拆分-营销前置',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M2a1efc0da57c24d74b57236af148e0ef2'
+                        },
+                        {
+                            name: '拆分-规则平台',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3F_n_refreshInterval%25M260000%25M1bgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1granularity%25M2minute%25M1id%25M2e37cf3e4611c4fe0b28bce8199e3ff6f%25M1timeRange%25M2-3hours_now'
+                        },
+                        {
+                            name: '拆分-跨境前置',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M21855902949654490bdd977257a6b0c66'
+                        },
+                        {
+                            name: '拆分-银行卡前置',
+                            url: 'https://digger.jd.com/bizMonitor/monitorPanels?bizMonitor=%2Fbiz%2Fdashboard%2Fbiz%3Fbgbu%25M23565262a11544b899c5b9ee2ebbd4084%25M1id%25M211d429b05b5344a19b09a6dbda5726d1'
+                        }
+                    ]
+                },
+                'npxitongxuanzeqi': {
+                    title: 'NP系统链接选择',
+                    subtitle: '请选择要访问的NP系统',
+                    singleSelect: true, // 单选模式
+                    pages: [
+                        {
+                            name: '零售NP',
+                            url: 'https://np.jd.com/'
+                        },
+                        {
+                            name: 'NP日志检索',
+                            url: 'http://deeplog-ck.jd.com/query/'
+                        }
+                    ]
+                }
+            };
+
+            // 链接悬停效果和多页面打开功能
+            document.querySelectorAll('.link-item').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.02)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+
+                // 添加多页面打开功能
+                link.addEventListener('click', async function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // 检查是否需要打开多个页面
+                    if (multiPageLinks[href]) {
+                        e.preventDefault(); // 阻止默认行为
+                        
+                        // 显示自定义弹窗
+                        const config = multiPageLinks[href];
+                        const result = await showCustomModal(config);
+                        
+                        if (result.confirmed && result.selectedPages.length > 0) {
+                            // 提取选中页面的URL数组
+                            const urls = result.selectedPages.map(page => page.url);
+                            openMultiplePages(urls);
+                        }
+                    }
+                    // 如果没有配置多页面，保持默认行为（在新标签页打开单个页面）
+                });
+            });
+
+            // 移动端滑动优化
+            function initMobileOptimization() {
+                const sidebar = document.querySelector('.sidebar');
+                const footer = document.querySelector('.footer');
+                
+                if (!sidebar || !footer) return;
+
+                // 检测是否为移动设备
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) 
+                    || window.innerWidth <= 768;
+
+                if (isMobile) {
+                    sidebar.classList.add('mobile-optimized');
+                    
+                    // 动态计算页尾高度
+                    function updateSidebarHeight() {
+                        const footerHeight = footer.offsetHeight;
+                        document.documentElement.style.setProperty('--footer-height', footerHeight + 'px');
+                        
+                        // 使用 Intersection Observer 检测页尾可见性
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    sidebar.style.bottom = footerHeight + 'px';
+                                } else {
+                                    sidebar.style.bottom = '0px';
+                                }
+                            });
+                        }, {
+                            rootMargin: '0px 0px -10px 0px',
+                            threshold: 0.1
+                        });
+                        
+                        observer.observe(footer);
+                    }
+
+                    // 防抖函数
+                    function debounce(func, wait) {
+                        let timeout;
+                        return function executedFunction(...args) {
+                            const later = () => {
+                                clearTimeout(timeout);
+                                func(...args);
+                            };
+                            clearTimeout(timeout);
+                            timeout = setTimeout(later, wait);
+                        };
+                    }
+
+                    // 处理视口变化
+                    const handleViewportChange = debounce(() => {
+                        updateSidebarHeight();
+                        
+                        // 处理iOS Safari地址栏变化
+                        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                            const vh = window.innerHeight * 0.01;
+                            document.documentElement.style.setProperty('--vh', `${vh}px`);
+                        }
+                    }, 150);
+
+                    // 监听事件
+                    window.addEventListener('resize', handleViewportChange);
+                    window.addEventListener('orientationchange', handleViewportChange);
+                    
+                    // 初始化
+                    updateSidebarHeight();
+                    
+                    // iOS Safari 特殊处理
+                    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        const vh = window.innerHeight * 0.01;
+                        document.documentElement.style.setProperty('--vh', `${vh}px`);
+                        
+                        // 监听滚动以优化性能
+                        let ticking = false;
+                        window.addEventListener('scroll', () => {
+                            if (!ticking) {
+                                requestAnimationFrame(() => {
+                                    handleViewportChange();
+                                    ticking = false;
+                                });
+                                ticking = true;
+                            }
+                        }, { passive: true });
+                    }
+                }
+            }
+
+            // 初始化移动端优化
+            initMobileOptimization();
+
+            // 初始化日历功能
+            initCalendar();
+
+            // PC端左侧导航高度同步
+            function syncSidebarHeight() {
+                const sidebar = document.querySelector('.sidebar');
+                const mainContainer = document.querySelector('.main-container');
+                
+                if (sidebar && mainContainer) {
+                    // 获取主容器的实际高度
+                    const containerHeight = mainContainer.offsetHeight;
+                    
+                    // 设置左侧导航的高度与主容器一致
+                    sidebar.style.height = containerHeight + 'px';
+                }
+            }
+
+            // 初始化高度同步
+            syncSidebarHeight();
+
+            // 监听窗口大小变化，重新同步高度
+            window.addEventListener('resize', debounce(syncSidebarHeight, 150));
+
+            // 监听内容变化，重新同步高度
+            const observer = new ResizeObserver(syncSidebarHeight);
+            const mainContainer = document.querySelector('.main-container');
+            if (mainContainer) {
+                observer.observe(mainContainer);
+            }
+
+            // 日历功能实现
+            function initCalendar() {
+                const calendarBody = document.getElementById('calendar-body');
+                if (!calendarBody) return;
+
+                // 时间段：10:00-22:00，每1小时一个时间段
+                const timeSlots = [];
+                for (let hour = 10; hour <= 21; hour++) {
+                    timeSlots.push(`${hour}:00-${hour + 1}:00`);
+                }
+
+                // 工作日
+                const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+                const weekdayNames = ['周一', '周二', '周三', '周四', '周五'];
+
+                // 预置的日程内容（使用时间段字符串作为键）
+                const presetSchedule = {
+                    monday: {
+                        '11:00-12:00': '增量需求业务监控对齐',
+                        '12:00-13:00': '🍽️ 午饭时间',
+                        '13:00-14:00': '🍽️ 午休时间',
+                        '15:00-16:00': '周二上线代码评审',
+                        '16:00-17:00': '周二上线代码评审',
+                        '17:00-18:00': '周二上线代码评审',
+                        '19:00-20:00': '🍽️ 晚饭时间'
+                    },
+                    tuesday: {
+                        '12:00-13:00': '🍽️ 午饭时间',
+                        '13:00-14:00': '🍽️ 午休时间',
+                        '14:00-15:00': '支付方案周例会',
+                        '19:00-20:00': '🍽️ 晚饭时间'
+                    },
+                    wednesday: {
+                        '10:00-11:00': '支付生态周例会10:30',
+                        '12:00-13:00': '🍽️ 午饭时间',
+                        '13:00-14:00': '🍽️ 午休时间',
+                        '15:00-16:00': '周四上线代码评审',
+                        '16:00-17:00': '周四上线代码评审',
+                        '17:00-18:00': '需求提测排期(双周)',
+                        '19:00-20:00': '🍽️ 晚饭时间',
+                        '20:00-21:00': '家庭日',
+                        '21:00-22:00': '家庭日'
+                    },
+                    thursday: {
+                        '10:00-11:00': '需求迭代会(双周)',
+                        '12:00-13:00': '🍽️ 午饭时间',
+                        '13:00-14:00': '🍽️ 午休时间',
+                        '14:00-15:00': '交易链路升级周例会',
+                        '19:00-20:00': '🍽️ 晚饭时间'
+                    },
+                    friday: {
+                        '11:00-12:00': '前置支撑工作空间进度更新',
+                        '12:00-13:00': '🍽️ 午饭时间',
+                        '13:00-14:00': '🍽️ 午休时间',
+                        '14:00-15:00': '需求评审',
+                        '15:00-16:00': '需求评审',
+                        '16:00-17:00': '支付方案架构周会',
+                        '18:00-19:00': '红蓝对抗工共识周会',
+                        '19:00-20:00': '🍽️ 晚饭时间'
+                    }
+                };
+
+
+                // 生成表格行
+                timeSlots.forEach((timeSlot, timeIndex) => {
+                    const row = document.createElement('tr');
+                    
+                    // 时间列
+                    const timeCell = document.createElement('td');
+                    timeCell.className = 'time-cell';
+                    timeCell.textContent = timeSlot;
+                    row.appendChild(timeCell);
+
+                    // 工作日列
+                    weekdays.forEach((day, dayIndex) => {
+                        const cell = document.createElement('td');
+                        cell.className = 'schedule-cell';
+                        cell.dataset.day = day;
+                        cell.dataset.time = timeIndex;
+                        cell.dataset.timeSlot = timeSlot;
+                        
+                        // 检查是否有预置内容
+                        const presetContent = presetSchedule[day] && presetSchedule[day][timeSlot];
+                        if (presetContent) {
+                            cell.innerHTML = `<div class="schedule-content">${presetContent}</div>`;
+                            cell.classList.add('has-content');
+                            // 如果是午饭、午休或晚饭时间，添加特殊样式
+                            if (presetContent.includes('🍽️')) {
+                                cell.classList.add('lunch-break');
+                            }
+                        } else {
+                            cell.innerHTML = '';
+                        }
+                        
+                        row.appendChild(cell);
+                    });
+
+                    calendarBody.appendChild(row);
+                });
+
+                
+            }
+
+            
+
+            
+
+            
+
+            
+
+            // 防抖函数
+            function debounce(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+        });
+    </script>
+</body>
+</html>
+
